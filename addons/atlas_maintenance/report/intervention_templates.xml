@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_intervention">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row mb-4">
+                            <div class="col-8">
+                                <h2 class="mb-1">Rapport d'intervention</h2>
+                                <h4 class="text-muted">
+                                    <span t-field="doc.reference"/>
+                                    — <span t-field="doc.name"/>
+                                </h4>
+                            </div>
+                            <div class="col-4 text-end">
+                                <span t-field="doc.state" t-options='{"widget": "badge"}'/>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <h5>Client</h5>
+                                <div t-field="doc.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"], "no_marker": True}'/>
+                            </div>
+                            <div class="col-6">
+                                <h5>Équipement</h5>
+                                <p class="mb-1">
+                                    <strong t-field="doc.equipment_id.name"/>
+                                    <span t-if="doc.equipment_id.code"> (<span t-field="doc.equipment_id.code"/>)</span>
+                                </p>
+                                <p t-if="doc.equipment_id.serial_number" class="mb-1">
+                                    N° de série : <span t-field="doc.equipment_id.serial_number"/>
+                                </p>
+                                <p t-if="doc.equipment_id.location" class="mb-1">
+                                    Localisation : <span t-field="doc.equipment_id.location"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm mb-4">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 25%;">Type d'intervention</th>
+                                    <td><span t-field="doc.intervention_type"/></td>
+                                    <th style="width: 25%;">Priorité</th>
+                                    <td><span t-field="doc.priority"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Technicien</th>
+                                    <td><span t-field="doc.technician_id"/></td>
+                                    <th>Demandeur</th>
+                                    <td><span t-field="doc.requester_name"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Date de demande</th>
+                                    <td><span t-field="doc.request_date"/></td>
+                                    <th>Date planifiée</th>
+                                    <td><span t-field="doc.planned_date"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Début réel</th>
+                                    <td><span t-field="doc.start_date"/></td>
+                                    <th>Fin réelle</th>
+                                    <td><span t-field="doc.end_date"/></td>
+                                </tr>
+                                <tr>
+                                    <th>Durée</th>
+                                    <td><span t-field="doc.duration_hours" t-options='{"widget": "float", "precision": 2}'/> h</td>
+                                    <th>Commande liée</th>
+                                    <td><span t-field="doc.sale_order_id.name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h5>Description du besoin</h5>
+                        <p t-field="doc.description" class="mb-4"/>
+
+                        <h5>Diagnostic</h5>
+                        <p t-field="doc.diagnosis" class="mb-4"/>
+
+                        <h5>Travaux réalisés / résolution</h5>
+                        <p t-field="doc.resolution" class="mb-4"/>
+
+                        <h5>Pièces utilisées</h5>
+                        <table class="table table-sm table-striped mb-4">
+                            <thead>
+                                <tr>
+                                    <th>Désignation</th>
+                                    <th class="text-end">Quantité</th>
+                                    <th class="text-end">Coût unitaire</th>
+                                    <th class="text-end">Sous-total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.line_ids" t-as="line">
+                                    <td><span t-field="line.product_id.display_name"/></td>
+                                    <td class="text-end">
+                                        <span t-field="line.quantity"/>
+                                        <span t-field="line.uom_id.name"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.subtotal" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                                <tr t-if="not doc.line_ids">
+                                    <td colspan="4" class="text-muted">Aucune pièce utilisée.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="row">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <th>Main-d'œuvre</th>
+                                        <td class="text-end">
+                                            <span t-field="doc.labor_cost" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Pièces</th>
+                                        <td class="text-end">
+                                            <span t-field="doc.parts_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr class="border-top">
+                                        <th>Coût total</th>
+                                        <td class="text-end fw-bold">
+                                            <span t-field="doc.total_cost" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <p class="mb-1">Signature du technicien</p>
+                                <div style="border-bottom: 1px solid #999; height: 45px;"></div>
+                                <p class="mt-2" t-field="doc.technician_id.name"/>
+                            </div>
+                            <div class="col-6">
+                                <p class="mb-1">Signature du client</p>
+                                <div style="border-bottom: 1px solid #999; height: 45px;"></div>
+                                <p class="mt-2" t-field="doc.partner_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.default_website" model="website">
+        <field name="name">AtlasTech Maintenance</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="menu_home" model="website.menu">
+        <field name="name">Accueil</field>
+        <field name="url">/</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+
+    <record id="menu_about" model="website.menu">
+        <field name="name">À propos</field>
+        <field name="url">/a-propos</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+
+    <record id="menu_services" model="website.menu">
+        <field name="name">Services</field>
+        <field name="url">/services</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+
+    <record id="menu_contact" model="website.menu">
+        <field name="name">Contact</field>
+        <field name="url">/contact</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+
+    <record id="menu_intervention" model="website.menu">
+        <field name="name">Demander une intervention</field>
+        <field name="url">/demande-intervention</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">50</field>
+    </record>
+
+    <!-- Supprime le menu « Home » créé par défaut par Odoo : le menu
+         « Accueil » ci-dessus le remplace. -->
+    <delete model="website.menu" search="[('website_id', '=', 1), ('name', '=', 'Home')]"/>
+</odoo>

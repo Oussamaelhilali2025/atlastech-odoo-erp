@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_atlas" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//div[@id='total']" position="before">
+            <div t-if="doc.is_maintenance_contract or doc.equipment_id" class="mt-4 mb-4">
+                <h5 class="mb-2">Prestation de maintenance</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr t-if="doc.equipment_id">
+                            <th style="width: 30%;">Équipement</th>
+                            <td><span t-field="doc.equipment_id.display_name"/></td>
+                        </tr>
+                        <tr t-if="doc.maintenance_type">
+                            <th>Type de maintenance</th>
+                            <td><span t-field="doc.maintenance_type"/></td>
+                        </tr>
+                        <tr t-if="doc.contract_start">
+                            <th>Période du contrat</th>
+                            <td>
+                                Du <span t-field="doc.contract_start"/>
+                                au <span t-field="doc.contract_end"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

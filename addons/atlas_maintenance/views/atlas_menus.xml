@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_atlas_root"
+              name="Maintenance"
+              sequence="15"
+              web_icon="atlas_maintenance,static/description/icon.png"
+              groups="atlas_maintenance.group_atlas_technician"/>
+
+    <menuitem id="menu_atlas_interventions"
+              name="Interventions"
+              parent="menu_atlas_root"
+              action="action_atlas_intervention"
+              sequence="10"/>
+
+    <menuitem id="menu_atlas_equipments"
+              name="Équipements"
+              parent="menu_atlas_root"
+              action="action_atlas_equipment"
+              sequence="20"/>
+
+    <menuitem id="menu_atlas_analysis"
+              name="Analyse"
+              parent="menu_atlas_root"
+              action="action_atlas_intervention_analysis"
+              sequence="30"/>
+
+    <menuitem id="menu_atlas_config"
+              name="Configuration"
+              parent="menu_atlas_root"
+              sequence="90"
+              groups="atlas_maintenance.group_atlas_manager"/>
+
+    <menuitem id="menu_atlas_config_settings"
+              name="Paramètres"
+              parent="menu_atlas_config"
+              action="base.res_config_setting_act_window"
+              sequence="10"/>
+</odoo>

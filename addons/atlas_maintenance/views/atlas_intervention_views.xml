@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_atlas_intervention_list" model="ir.ui.view">
+        <field name="name">atlas.intervention.list</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <list string="Interventions" sample="1" decoration-muted="state == 'cancelled'" decoration-success="state == 'done'" decoration-warning="state == 'planned'" decoration-danger="state == 'in_progress'">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="intervention_type" optional="show"/>
+                <field name="priority" widget="priority" optional="hide"/>
+                <field name="request_date" optional="hide"/>
+                <field name="planned_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'planned'" decoration-danger="state == 'in_progress'" decoration-success="state == 'done'" decoration-muted="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_atlas_intervention_form" model="ir.ui.view">
+        <field name="name">atlas.intervention.form</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <form string="Intervention">
+                <header>
+                    <button name="action_plan" type="object" string="Planifier" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" type="object" string="Démarrer" class="btn-primary" invisible="state != 'planned'"/>
+                    <button name="action_done" type="object" string="Clôturer" class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_cancel" type="object" string="Annuler" invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset" type="object" string="Réouvrir" invisible="state != 'cancelled'" groups="atlas_maintenance.group_atlas_manager"/>
+                    <button name="action_print_report" type="object" string="Imprimer" icon="print"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,planned,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button" icon="shopping_cart" invisible="not sale_order_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Commande liée</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ex. Maintenance préventive du compresseur"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="equipment_id"/>
+                            <field name="partner_id"/>
+                            <field name="requester_name"/>
+                            <field name="intervention_type"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                        <group>
+                            <field name="technician_id"/>
+                            <field name="request_date"/>
+                            <field name="planned_date"/>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="sale_order_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Besoin exprimé par le client, symptômes constatés..."/>
+                        </page>
+                        <page string="Diagnostic et résolution" name="diagnosis">
+                            <group>
+                                <field name="diagnosis" placeholder="Cause identifiée..."/>
+                                <field name="resolution" placeholder="Travaux réalisés, pièces remplacées, essais..."/>
+                            </group>
+                        </page>
+                        <page string="Pièces utilisées" name="parts">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal" sum="Total pièces"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Coûts" name="costs">
+                            <group>
+                                <group string="Main-d'œuvre">
+                                    <field name="duration_hours"/>
+                                    <field name="hourly_rate"/>
+                                </group>
+                                <group string="Synthèse">
+                                    <field name="parts_total"/>
+                                    <field name="labor_cost"/>
+                                    <field name="total_cost"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_atlas_intervention_search" model="ir.ui.view">
+        <field name="name">atlas.intervention.search</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <search string="Interventions">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <filter name="filter_open" string="Ouvertes" domain="[('state', 'in', ['draft', 'planned', 'in_progress'])]"/>
+                <filter name="filter_draft" string="Brouillon" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_planned" string="Planifiées" domain="[('state', '=', 'planned')]"/>
+                <filter name="filter_in_progress" string="En cours" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="filter_done" string="Terminées" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_cancelled" string="Annulées" domain="[('state', '=', 'cancelled')]"/>
+                <separator/>
+                <filter name="filter_late" string="En retard" domain="[('state', 'in', ['draft', 'planned', 'in_progress']), ('planned_date', '&lt;', datetime.datetime.now())]"/>
+                <filter name="filter_urgent" string="Urgentes" domain="[('priority', '=', '3')]"/>
+                <filter name="filter_my" string="Mes interventions" domain="[('technician_id', '=', uid)]"/>
+                <separator/>
+                <filter name="filter_done_this_month" string="Terminées ce mois" domain="[('state', '=', 'done'), ('end_date', '&gt;=', context_today().replace(day=1).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                    <filter name="group_technician" string="Technicien" context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_equipment" string="Équipement" context="{'group_by': 'equipment_id'}"/>
+                    <filter name="group_partner" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'intervention_type'}"/>
+                    <filter name="group_priority" string="Priorité" context="{'group_by': 'priority'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_atlas_intervention_calendar" model="ir.ui.view">
+        <field name="name">atlas.intervention.calendar</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <calendar string="Planning des interventions" date_start="planned_date" date_stop="planned_date" color="technician_id" mode="month">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_atlas_intervention_graph" model="ir.ui.view">
+        <field name="name">atlas.intervention.graph</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <graph string="Interventions par mois" type="bar" sample="1">
+                <field name="planned_date" interval="month"/>
+                <field name="total_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_atlas_intervention_pivot" model="ir.ui.view">
+        <field name="name">atlas.intervention.pivot</field>
+        <field name="model">atlas.intervention</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des interventions">
+                <field name="planned_date" interval="month" type="row"/>
+                <field name="state" type="col"/>
+                <field name="total_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_atlas_intervention" model="ir.actions.act_window">
+        <field name="name">Interventions</field>
+        <field name="res_model">atlas.intervention</field>
+        <field name="view_mode">list,form,calendar</field>
+        <field name="search_view_id" ref="view_atlas_intervention_search"/>
+        <field name="context">{'search_default_filter_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créez votre première intervention</p>
+            <p>Choisissez l'équipement, affectez un technicien, planifiez puis clôturez l'intervention.</p>
+        </field>
+    </record>
+
+    <record id="action_atlas_intervention_analysis" model="ir.actions.act_window">
+        <field name="name">Analyse des interventions</field>
+        <field name="res_model">atlas.intervention</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="view_atlas_intervention_search"/>
+    </record>
+</odoo>

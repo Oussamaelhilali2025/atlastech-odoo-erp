@@ -1,0 +1,369 @@
+.o_atlas_dashboard {
+    background-color: #f4f6f9;
+    min-height: 100%;
+    color: #1f2937;
+ 
+    
+
+    .atlas-title {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: #0b3c5d;
+        margin: 0;
+    }
+
+    .atlas-date {
+        width: 145px;
+    }
+
+    .atlas-loading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 320px;
+    }
+
+    .atlas-kpi {
+        border-left: 4px solid #0b3c5d !important;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover,
+        &:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.12) !important;
+            outline: none;
+        }
+
+        &.atlas-kpi-primary {
+            border-left-color: #0b3c5d !important;
+        }
+
+        &.atlas-kpi-success {
+            border-left-color: #10b981 !important;
+        }
+
+        &.atlas-kpi-warning {
+            border-left-color: #d97706 !important;
+        }
+
+        &.atlas-kpi-danger {
+            border-left-color: #ef4444 !important;
+        }
+
+        &.atlas-kpi-info {
+            border-left-color: #3b82f6 !important;
+        }
+    }
+
+    .atlas-kpi-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #64748b;
+    }
+
+    .atlas-kpi-value {
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-top: 0.25rem;
+        color: #0f172a;
+        word-break: break-word;
+    }
+
+    .atlas-kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background-color: #e2e8f0;
+        color: #0b3c5d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex: 0 0 auto;
+    }
+
+    .atlas-kpi-success .atlas-kpi-icon {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .atlas-kpi-warning .atlas-kpi-icon {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .atlas-kpi-danger .atlas-kpi-icon {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .atlas-kpi-info .atlas-kpi-icon {
+        background-color: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .atlas-delta {
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .atlas-chart {
+        position: relative;
+        height: 300px;
+        min-height: 220px;
+    }
+
+    .atlas-card-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #0b3c5d;
+    }
+
+    .card-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #0b3c5d;
+    }
+
+    .atlas-rank {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.55rem 0.25rem;
+        border-bottom: 1px solid #eef2f7;
+        cursor: pointer;
+        transition: background-color 0.12s ease;
+
+        &:last-child {
+            border-bottom: 0;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: #f8fafc;
+            outline: none;
+        }
+    }
+
+    .atlas-rank-position {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background-color: #e2e8f0;
+        color: #334155;
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    .atlas-rank-main {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .atlas-rank-name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: #1e293b;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .atlas-rank-value {
+        text-align: right;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #0b3c5d;
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .atlas-alert {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.65rem 0.75rem;
+        margin-bottom: 0.5rem;
+        border-radius: 8px;
+        border-left: 4px solid #94a3b8;
+        background-color: #f8fafc;
+        cursor: pointer;
+        transition: background-color 0.12s ease;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: #eef2f7;
+            outline: none;
+        }
+    }
+
+    .atlas-alert-warning {
+        border-left-color: #d97706;
+    }
+
+    .atlas-alert-danger {
+        border-left-color: #ef4444;
+    }
+
+    .atlas-alert-info {
+        border-left-color: #3b82f6;
+    }
+
+    .atlas-alert-primary {
+        border-left-color: #0b3c5d;
+    }
+
+    .atlas-alert-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background-color: #ffffff;
+        color: #475569;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+    }
+
+    .atlas-alert-main {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .atlas-alert-title {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .atlas-alert-badge {
+        background-color: #0b3c5d;
+        color: #ffffff;
+        font-size: 0.68rem;
+    }
+
+    .atlas-alert-arrow {
+        color: #94a3b8;
+        flex: 0 0 auto;
+    }
+
+    .atlas-table {
+        font-size: 0.78rem;
+
+        thead th {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            border-bottom-width: 1px;
+        }
+
+        tbody tr {
+            cursor: pointer;
+
+            &:hover {
+                background-color: #f8fafc;
+            }
+        }
+    }
+
+    .atlas-state {
+        display: inline-block;
+        padding: 0.12rem 0.45rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        white-space: nowrap;
+        background-color: #e2e8f0;
+        color: #334155;
+    }
+
+    .atlas-state-sale,
+    .atlas-state-done {
+        background-color: #d1fae5;
+        color: #047857;
+    }
+
+    .atlas-state-draft,
+    .atlas-state-cancelled {
+        background-color: #e2e8f0;
+        color: #475569;
+    }
+
+    .atlas-state-sent,
+    .atlas-state-planned {
+        background-color: #fef3c7;
+        color: #b45309;
+    }
+
+    .atlas-state-in_progress {
+        background-color: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .atlas-mini-value {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: #0b3c5d;
+    }
+
+    .atlas-empty {
+        padding: 1rem 0.25rem;
+        color: #94a3b8;
+        font-size: 0.82rem;
+        font-style: italic;
+    }
+
+    .atlas-footer {
+        border-top: 1px solid #e2e8f0;
+        padding-top: 0.75rem;
+    }
+
+    @media (max-width: 767.98px) {
+        .atlas-kpi-value {
+            font-size: 1.2rem;
+        }
+
+        .atlas-chart {
+            height: 240px;
+        }
+
+        .atlas-date {
+            width: 130px;
+        }
+    }
+}
+// Odoo 19/20 : une action client n'est pas enveloppée dans .o_content.
+// Le tableau de bord est rendu directement dans .o_action_manager, qui est
+// en overflow:hidden. On rend donc ce conteneur défilant, uniquement pour
+// ce tableau de bord, afin de ne pas modifier le comportement des autres vues.
+.o_action_manager:has(.o_atlas_dashboard) {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+.o_atlas_dashboard {
+    display: block;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    padding-bottom: 30px;
+}

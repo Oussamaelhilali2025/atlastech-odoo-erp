@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_atlas" model="ir.ui.view">
+        <field name="name">sale.order.form.atlas</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_interventions" type="object" class="oe_stat_button" icon="build" invisible="not equipment_id">
+                    <field name="intervention_count" widget="statinfo" string="Interventions"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Maintenance" name="atlas_maintenance">
+                    <group>
+                        <group string="Prestation">
+                            <field name="is_maintenance_contract"/>
+                            <field name="equipment_id"/>
+                            <field name="maintenance_type"/>
+                        </group>
+                        <group string="Contrat">
+                            <field name="contract_start" invisible="not is_maintenance_contract"/>
+                            <field name="contract_end" invisible="not is_maintenance_contract"/>
+                            <button name="action_create_intervention" type="object" string="Créer l'intervention" class="btn-primary" invisible="state not in ('sale', 'done') or not equipment_id"/>
+                        </group>
+                    </group>
+                    <field name="intervention_ids" readonly="1">
+                        <list>
+                            <field name="reference"/>
+                            <field name="name"/>
+                            <field name="technician_id"/>
+                            <field name="planned_date"/>
+                            <field name="state" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_tree_atlas" model="ir.ui.view">
+        <field name="name">sale.order.list.atlas</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='partner_id']" position="after">
+                <field name="equipment_id" optional="show"/>
+                <field name="intervention_count" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_atlas" model="ir.ui.view">
+        <field name="name">sale.order.search.atlas</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter name="filter_maintenance_contract" string="Contrats de maintenance" domain="[('is_maintenance_contract', '=', True)]"/>
+                <filter name="filter_equipment" string="Avec équipement" domain="[('equipment_id', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter name="group_maintenance_type" string="Type de maintenance" context="{'group_by': 'maintenance_type'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

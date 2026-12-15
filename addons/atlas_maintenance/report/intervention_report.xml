@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_intervention" model="ir.actions.report">
+        <field name="name">Rapport d'intervention</field>
+        <field name="model">atlas.intervention</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">atlas_maintenance.report_intervention</field>
+        <field name="print_report_name">'Rapport intervention - %s' % (object.reference)</field>
+        <field name="binding_model_id" ref="model_atlas_intervention"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="base.paperformat_euro"/>
+    </record>
+</odoo>

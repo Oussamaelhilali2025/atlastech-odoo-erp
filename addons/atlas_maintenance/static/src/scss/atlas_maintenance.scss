@@ -1,0 +1,76 @@
+// ==========================================================================
+// AtlasTech Maintenance — styles du back-office
+// ==========================================================================
+
+.o_atlas_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.o_atlas_state {
+    &--draft {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    &--planned {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    &--in_progress {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    &--done {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    &--cancelled {
+        background: #f1f5f9;
+        color: #64748b;
+    }
+}
+
+.o_atlas_kanban {
+    .o_kanban_record {
+        border-left: 4px solid #0b2545;
+    }
+
+    .o_kanban_record:has(.o_atlas_state--in_progress) {
+        border-left-color: #ef4444;
+    }
+
+    .o_kanban_record:has(.o_atlas_state--done) {
+        border-left-color: #10b981;
+    }
+}
+
+.o_atlas_equipment_form {
+    .oe_title h1 {
+        color: #0b2545;
+    }
+}
+
+.o_atlas_intervention_form {
+    .o_form_statusbar {
+        background: #0b2545;
+
+        .o_statusbar_status > .o_arrow_button {
+            color: #cbd5e1;
+        }
+
+        .o_statusbar_status > .o_arrow_button.btn-primary {
+            color: #0b2545;
+        }
+    }
+}

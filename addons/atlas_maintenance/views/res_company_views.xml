@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_atlas" model="ir.ui.view">
+        <field name="name">res.company.form.atlas</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='general_info']" position="after">
+                <page string="AtlasTech" name="atlas">
+                    <group>
+                        <group string="Identité">
+                            <field name="atlas_slogan"/>
+                            <field name="atlas_activity"/>
+                        </group>
+                        <group string="Paramètres de maintenance">
+                            <field name="atlas_hourly_rate"/>
+                        </group>
+                    </group>
+                    <group string="Informations légales (Maroc)">
+                        <group>
+                            <field name="atlas_ice"/>
+                            <field name="atlas_rc"/>
+                        </group>
+                        <group>
+                            <field name="atlas_if"/>
+                            <field name="atlas_cnss"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_config_settings_view_form_atlas" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.atlas</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AtlasTech Maintenance" string="AtlasTech Maintenance" name="atlas_maintenance">
+                    <block title="Identité de l'entreprise" name="atlas_identity">
+                        <setting id="atlas_slogan_setting" string="Slogan" help="Slogan affiché sur le site web et les documents.">
+                            <field name="atlas_slogan" placeholder="L'expertise industrielle au service de votre continuité."/>
+                        </setting>
+                        <setting id="atlas_activity_setting" string="Secteur d'activité">
+                            <field name="atlas_activity" placeholder="Maintenance industrielle et froid"/>
+                        </setting>
+                    </block>
+                    <block title="Maintenance" name="atlas_maintenance_settings">
+                        <setting id="atlas_hourly_rate_setting" string="Taux horaire main-d'œuvre" help="Valeur par défaut utilisée pour les nouvelles interventions.">
+                            <field name="atlas_hourly_rate"/>
+                        </setting>
+                    </block>
+                    <block title="Informations légales" name="atlas_legal">
+                        <setting id="atlas_ice_setting" string="ICE">
+                            <field name="atlas_ice"/>
+                        </setting>
+                        <setting id="atlas_rc_setting" string="RC">
+                            <field name="atlas_rc"/>
+                        </setting>
+                        <setting id="atlas_if_setting" string="IF">
+                            <field name="atlas_if"/>
+                        </setting>
+                        <setting id="atlas_cnss_setting" string="CNSS">
+                            <field name="atlas_cnss"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

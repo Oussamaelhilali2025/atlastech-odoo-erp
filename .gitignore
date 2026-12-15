@@ -1,0 +1,74 @@
+# =============================================================================
+# AtlasTech Maintenance — Odoo ERP
+# =============================================================================
+
+# --- Odoo runtime data -------------------------------------------------------
+.odoo-data/
+.odoo/
+filestore/
+sessions/
+backups/
+*.dump
+*.sql
+*.sql.gz
+*.zip
+*.rar
+*.7z
+
+# --- Logs --------------------------------------------------------------------
+logs/
+*.log
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# --- Local configuration (may contain credentials) ---------------------------
+config/odoo20.conf
+config/odoo.local.conf
+.env
+.env.*
+!.env.example
+*.local.conf
+
+# --- Documents and deliverables (kept outside the source repository) ---------
+docs/*
+!docs/screenshots/
+!docs/screenshots/**
+LIVRAISON_PROJET_ODOO_ATLASTECH/
+LIVRAISON_PROJET_ODOO_ATLASTECH.zip
+/*.png
+/*.jpg
+/*.jpeg
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.xlsx
+
+# --- One-off documentation tooling (not part of the product) -----------------
+/scripts/*
+!/scripts/setup_demo.py
+
+# --- OS / editors ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

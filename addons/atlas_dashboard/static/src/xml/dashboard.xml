@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="atlas_dashboard.Dashboard">
+        <div class="o_atlas_dashboard container-fluid p-3">
+            <div class="atlas-header d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="atlas-title mb-1">Tableau de bord — AtlasTech Maintenance</h2>
+                    <div class="text-muted small">
+                        Pilotage de l'activité — données réelles Odoo, montants HT
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Période">
+                        <button t-att-class="this.state.period === 'month' ? 'btn btn-primary' : 'btn btn-outline-secondary'" t-on-click="() => this.setPeriod('month')">Ce mois</button>
+                        <button t-att-class="this.state.period === 'quarter' ? 'btn btn-primary' : 'btn btn-outline-secondary'" t-on-click="() => this.setPeriod('quarter')">Ce trimestre</button>
+                        <button t-att-class="this.state.period === 'year' ? 'btn btn-primary' : 'btn btn-outline-secondary'" t-on-click="() => this.setPeriod('year')">Cette année</button>
+                        <button t-att-class="this.state.period === 'all' ? 'btn btn-primary' : 'btn btn-outline-secondary'" t-on-click="() => this.setPeriod('all')">Tout</button>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <input type="date" class="form-control form-control-sm atlas-date" t-att-value="this.state.dateFrom" t-on-change="(ev) => this.state.dateFrom = ev.target.value" aria-label="Date de début"/>
+                        <span class="text-muted small">au</span>
+                        <input type="date" class="form-control form-control-sm atlas-date" t-att-value="this.state.dateTo" t-on-change="(ev) => this.state.dateTo = ev.target.value" aria-label="Date de fin"/>
+                        <button class="btn btn-outline-primary btn-sm" t-on-click="() => this.applyDates()">Appliquer</button>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm" t-on-click="() => this.loadData()" title="Actualiser">
+                        <i class="oi me-1" data-icon="autorenew"/> Actualiser
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="this.state.loading" class="atlas-loading">
+                <div class="spinner-border text-primary" role="status"/>
+                <p class="mt-2 text-muted">Calcul des indicateurs depuis Odoo…</p>
+            </div>
+
+            <div t-elif="this.state.error" class="alert alert-danger">
+                <strong>Impossible de charger le tableau de bord.</strong>
+                <div t-out="this.state.error"/>
+            </div>
+
+            <t t-elif="this.state.data">
+                <div class="row">
+                    <div class="col-xl-3 col-lg-4 col-md-6 mb-3" t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.key">
+                        <div class="card atlas-kpi h-100 border-0 shadow-sm" t-att-class="'atlas-kpi-' + kpi.color" t-on-click="() => this.openKpi(kpi)" role="button" tabindex="0">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <div class="atlas-kpi-label" t-out="kpi.label"/>
+                                        <div class="atlas-kpi-value" t-out="this.formatKpi(kpi)"/>
+                                    </div>
+                                    <div class="atlas-kpi-icon">
+                                        <i class="oi" t-att-data-icon="kpi.icon"/>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-2 gap-1">
+                                    <small class="text-muted" t-out="kpi.hint"/>
+                                    <small t-if="kpi.delta != null" t-att-class="kpi.delta >= 0 ? 'atlas-delta text-success' : 'atlas-delta text-danger'">
+                                        <i t-if="kpi.delta > 0" class="oi" data-icon="arrow_upward"/>
+                                        <i t-elif="kpi.delta &lt; 0" class="oi" data-icon="arrow_downward"/>
+                                        <span t-out="this.formatDelta(kpi.delta)"/>
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-xl-8 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0">Ventes et achats par mois</h5>
+                                    <small class="text-muted">Commandes confirmées — HT</small>
+                                </div>
+                                <div class="atlas-chart">
+                                    <canvas t-ref="this.salesChartRef"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0">CA par catégorie</h5>
+                                    <small class="text-muted">HT</small>
+                                </div>
+                                <div class="atlas-chart">
+                                    <canvas t-ref="this.categoryChartRef"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-lg-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Meilleurs produits / services</h5>
+                                    <button class="btn btn-link btn-sm p-0" t-on-click="() => this.openModel('product.product', [], 'Produits')">Voir tout</button>
+                                </div>
+                                <div t-if="!this.state.data.top_products.length" class="atlas-empty">Aucune vente sur la période.</div>
+                                <div class="atlas-rank" t-foreach="this.state.data.top_products" t-as="product" t-key="product.id" t-on-click="() => this.openProduct(product)" role="button" tabindex="0">
+                                    <div class="atlas-rank-position" t-out="product_index + 1"/>
+                                    <div class="atlas-rank-main">
+                                        <div class="atlas-rank-name" t-out="product.name"/>
+                                        <small class="text-muted" t-out="product.category"/>
+                                    </div>
+                                    <div class="atlas-rank-value">
+                                        <div t-out="this.formatMoney(product.amount)"/>
+                                        <small class="text-muted" t-out="this.formatNumber(product.qty) + ' u.'"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Meilleurs clients</h5>
+                                    <button class="btn btn-link btn-sm p-0" t-on-click="() => this.openModel('res.partner', [['customer_rank', '&gt;', 0]], 'Clients')">Voir tout</button>
+                                </div>
+                                <div t-if="!this.state.data.top_clients.length" class="atlas-empty">Aucun client facturé sur la période.</div>
+                                <div class="atlas-rank" t-foreach="this.state.data.top_clients" t-as="client" t-key="client.id" t-on-click="() => this.openPartner(client)" role="button" tabindex="0">
+                                    <div class="atlas-rank-position" t-out="client_index + 1"/>
+                                    <div class="atlas-rank-main">
+                                        <div class="atlas-rank-name" t-out="client.name"/>
+                                        <small class="text-muted" t-out="this.formatNumber(client.orders) + ' commande(s)'"/>
+                                    </div>
+                                    <div class="atlas-rank-value">
+                                        <div t-out="this.formatMoney(client.amount)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Principaux fournisseurs</h5>
+                                    <button class="btn btn-link btn-sm p-0" t-on-click="() => this.openModel('res.partner', [['supplier_rank', '&gt;', 0]], 'Fournisseurs')">Voir tout</button>
+                                </div>
+                                <div t-if="!this.state.data.top_suppliers.length" class="atlas-empty">Aucun achat sur la période.</div>
+                                <div class="atlas-rank" t-foreach="this.state.data.top_suppliers" t-as="supplier" t-key="supplier.id" t-on-click="() => this.openPartner(supplier)" role="button" tabindex="0">
+                                    <div class="atlas-rank-position" t-out="supplier_index + 1"/>
+                                    <div class="atlas-rank-main">
+                                        <div class="atlas-rank-name" t-out="supplier.name"/>
+                                        <small class="text-muted" t-out="this.formatNumber(supplier.orders) + ' commande(s)'"/>
+                                    </div>
+                                    <div class="atlas-rank-value">
+                                        <div t-out="this.formatMoney(supplier.amount)"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-xl-4 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Interventions par état</h5>
+                                <div class="atlas-chart">
+                                    <canvas t-ref="this.interventionChartRef"/>
+                                </div>
+                                <div class="d-flex justify-content-around mt-2">
+                                    <div class="text-center">
+                                        <div class="atlas-mini-value" t-out="this.state.data.interventions.open"/>
+                                        <small class="text-muted">Ouvertes</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="atlas-mini-value text-danger" t-out="this.state.data.interventions.late"/>
+                                        <small class="text-muted">En retard</small>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="atlas-mini-value" t-out="this.formatNumber(this.state.data.interventions.avg_delay) + ' h'"/>
+                                        <small class="text-muted">Délai moyen</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-8 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Alertes et actions à mener</h5>
+                                    <small class="text-muted">Cliquez pour ouvrir les documents</small>
+                                </div>
+                                <div t-if="!this.state.data.alerts.length" class="atlas-empty">Aucune alerte : tout est sous contrôle.</div>
+                                <div class="atlas-alert" t-foreach="this.state.data.alerts" t-as="alert" t-key="alert.key" t-att-class="'atlas-alert-' + alert.color" t-on-click="() => this.openAlert(alert)" role="button" tabindex="0">
+                                    <div class="atlas-alert-icon">
+                                        <i class="oi" t-att-data-icon="alert.icon"/>
+                                    </div>
+                                    <div class="atlas-alert-main">
+                                        <div class="atlas-alert-title">
+                                            <span t-out="alert.title"/>
+                                            <span class="badge rounded-pill atlas-alert-badge" t-out="alert.count"/>
+                                        </div>
+                                        <small class="text-muted" t-out="alert.detail"/>
+                                    </div>
+                                    <div class="atlas-alert-arrow">
+                                        <i class="oi" data-icon="chevron_forward"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-1">
+                    <div class="col-xl-7 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Dernières commandes</h5>
+                                    <button class="btn btn-link btn-sm p-0" t-on-click="() => this.openModel('sale.order', [], 'Commandes')">Toutes les commandes</button>
+                                </div>
+                                <div t-if="!this.state.data.recent_orders.length" class="atlas-empty">Aucune commande sur la période.</div>
+                                <div class="table-responsive" t-if="this.state.data.recent_orders.length">
+                                    <table class="table table-sm atlas-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Référence</th>
+                                                <th>Client</th>
+                                                <th>Date</th>
+                                                <th class="text-end">Montant HT</th>
+                                                <th>État</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="this.state.data.recent_orders" t-as="order" t-key="order.id" t-on-click="() => this.openOrder(order)" role="button" tabindex="0">
+                                                <td class="fw-bold" t-out="order.name"/>
+                                                <td t-out="order.partner"/>
+                                                <td t-out="this.formatDate(order.date)"/>
+                                                <td class="text-end" t-out="this.formatMoney(order.amount)"/>
+                                                <td>
+                                                    <span t-att-class="'atlas-state atlas-state-' + order.state" t-out="order.state_label"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 mb-3">
+                        <div class="card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h5 class="card-title mb-0">Dernières interventions</h5>
+                                    <button class="btn btn-link btn-sm p-0" t-on-click="() => this.openModel('atlas.intervention', [], 'Interventions')">Toutes</button>
+                                </div>
+                                <div t-if="!this.state.data.recent_interventions.length" class="atlas-empty">Aucune intervention enregistrée.</div>
+                                <div class="table-responsive" t-if="this.state.data.recent_interventions.length">
+                                    <table class="table table-sm atlas-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Référence</th>
+                                                <th>Équipement</th>
+                                                <th>Technicien</th>
+                                                <th>Planifiée</th>
+                                                <th>État</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="this.state.data.recent_interventions" t-as="intervention" t-key="intervention.id" t-on-click="() => this.openIntervention(intervention)" role="button" tabindex="0">
+                                                <td class="fw-bold" t-out="intervention.reference"/>
+                                                <td t-out="intervention.equipment"/>
+                                                <td t-out="intervention.technician"/>
+                                                <td t-out="this.formatDate(intervention.planned_date)"/>
+                                                <td>
+                                                    <span t-att-class="'atlas-state atlas-state-' + intervention.state" t-out="intervention.state_label"/>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="atlas-footer text-muted small d-flex flex-wrap justify-content-between gap-2 mt-2">
+                    <span>
+                        <i class="oi me-1" data-icon="database"/> Source : Odoo 20 Community — données réelles, montants HT,
+                        commandes confirmées et factures validées.
+                    </span>
+                    <span t-out="'Généré le ' + this.state.data.generated_at"/>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

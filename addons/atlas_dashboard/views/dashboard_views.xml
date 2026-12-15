@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_atlas_dashboard" model="ir.actions.client">
+        <field name="name">Tableau de bord</field>
+        <field name="tag">atlas_dashboard.dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_atlas_dashboard"
+              name="Tableau de bord"
+              parent="atlas_maintenance.menu_atlas_root"
+              action="action_atlas_dashboard"
+              sequence="5"/>
+</odoo>

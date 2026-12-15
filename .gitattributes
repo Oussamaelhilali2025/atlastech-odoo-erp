@@ -1,0 +1,24 @@
+# Normalize line endings for text files
+* text=auto eol=lf
+
+# Explicit language hints
+*.py    text diff=python
+*.xml   text
+*.csv   text
+*.scss  text
+*.js    text
+*.md    text
+*.yml   text
+*.conf  text
+
+# Binary assets
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.pdf   binary
+*.zip   binary

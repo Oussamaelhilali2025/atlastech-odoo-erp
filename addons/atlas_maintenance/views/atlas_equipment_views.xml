@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_atlas_equipment_list" model="ir.ui.view">
+        <field name="name">atlas.equipment.list</field>
+        <field name="model">atlas.equipment</field>
+        <field name="arch" type="xml">
+            <list string="Équipements" sample="1">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="product_id" optional="show"/>
+                <field name="serial_number" optional="hide"/>
+                <field name="location" optional="hide"/>
+                <field name="installation_date" optional="show"/>
+                <field name="warranty_end_date" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'installed'" decoration-warning="state == 'maintenance'" decoration-danger="state == 'out_of_service'"/>
+                <field name="open_intervention_count" optional="show"/>
+                <field name="last_intervention_date" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_atlas_equipment_form" model="ir.ui.view">
+        <field name="name">atlas.equipment.form</field>
+        <field name="model">atlas.equipment</field>
+        <field name="arch" type="xml">
+            <form string="Équipement">
+                <header>
+                    <button name="action_set_installed" type="object" string="Marquer installé" class="btn-primary" invisible="state == 'installed'"/>
+                    <button name="action_set_maintenance" type="object" string="Mettre en maintenance" invisible="state == 'maintenance'"/>
+                    <button name="action_set_out_of_service" type="object" string="Déclarer hors service" invisible="state == 'out_of_service'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="installed,maintenance,out_of_service"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_interventions" type="object" class="oe_stat_button" icon="build">
+                            <field name="intervention_count" widget="statinfo" string="Interventions"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ex. Compresseur à vis 15 kW"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="partner_id"/>
+                            <field name="location"/>
+                            <field name="product_id"/>
+                            <field name="serial_number"/>
+                        </group>
+                        <group>
+                            <field name="installation_date"/>
+                            <field name="warranty_end_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Interventions" name="interventions">
+                            <field name="intervention_ids" readonly="1">
+                                <list>
+                                    <field name="reference"/>
+                                    <field name="name"/>
+                                    <field name="technician_id"/>
+                                    <field name="request_date"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes techniques" name="notes">
+                            <field name="notes" placeholder="Historique, particularités techniques, consignes de sécurité..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_atlas_equipment_search" model="ir.ui.view">
+        <field name="name">atlas.equipment.search</field>
+        <field name="model">atlas.equipment</field>
+        <field name="arch" type="xml">
+            <search string="Équipements">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="partner_id"/>
+                <field name="serial_number"/>
+                <filter name="filter_installed" string="Installés" domain="[('state', '=', 'installed')]"/>
+                <filter name="filter_maintenance" string="En maintenance" domain="[('state', '=', 'maintenance')]"/>
+                <filter name="filter_out" string="Hors service" domain="[('state', '=', 'out_of_service')]"/>
+                <separator/>
+                <filter name="filter_warranty_expired" string="Garantie expirée" domain="[('warranty_end_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="filter_open_interventions" string="Interventions ouvertes" domain="[('open_intervention_count', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_partner" string="Client" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                    <filter name="group_product" string="Modèle" context="{'group_by': 'product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_atlas_equipment" model="ir.actions.act_window">
+        <field name="name">Équipements</field>
+        <field name="res_model">atlas.equipment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_atlas_equipment_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ajoutez votre premier équipement client</p>
+            <p>Renseignez le client, le modèle, le numéro de série et la date d'installation.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_atlas_equipment" model="ir.sequence">
+            <field name="name">AtlasTech — Équipement</field>
+            <field name="code">atlas.equipment</field>
+            <field name="prefix">EQP/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_atlas_intervention" model="ir.sequence">
+            <field name="name">AtlasTech — Intervention</field>
+            <field name="code">atlas.intervention</field>
+            <field name="prefix">INT/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================== -->
+    <!-- EN-TÊTE : coordonnées AtlasTech                                -->
+    <!-- ============================================================== -->
+    <record id="view_header_text_atlas" model="ir.ui.view">
+        <field name="name">AtlasTech — coordonnées de l'en-tête</field>
+        <field name="inherit_id" ref="website.header_text_element"/>
+        <field name="arch" type="xml">
+            <xpath expr="//t[@t-else]" position="replace">
+                <t t-else="">
+                    <div class="s_text_block" data-name="Text">
+                        <a href="tel:+212522000000" class="nav-link o_nav-link_secondary p-2">
+                            <i class="oi oi-1x oi-fw oi-filled me-1" data-icon="phone"/>
+                            <span class="o_force_ltr"><small>+212 522 00 00 00</small></span>
+                        </a>
+                    </div>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- EN-TÊTE : bouton d'action                                      -->
+    <!-- ============================================================== -->
+    <record id="view_header_cta_atlas" model="ir.ui.view">
+        <field name="name">AtlasTech — bouton Contactez-nous</field>
+        <field name="inherit_id" ref="website.header_call_to_action"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[hasclass('btn_cta')]" position="replace">
+                <a href="/contact" class="oe_unremovable btn btn-primary btn_cta">Contactez-nous</a>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- PIED DE PAGE                                                   -->
+    <!-- ============================================================== -->
+    <record id="view_footer_atlas" model="ir.ui.view">
+        <field name="name">AtlasTech — pied de page</field>
+        <field name="inherit_id" ref="website.footer_custom"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='footer']" position="replace">
+                <div id="footer" class="oe_structure oe_structure_solo at-footer" t-ignore="true" t-if="not no_footer">
+                    <section class="at-footer__main">
+                        <div class="container">
+                            <div class="row gy-4">
+                                <div class="col-lg-4">
+                                    <div class="at-footer__brand">ATLAS<span>TECH</span></div>
+                                    <p class="at-footer__tagline">
+                                        Maintenance industrielle et froid à Casablanca.
+                                        Préventif, dépannage 24/7, installation et contrats sur mesure.
+                                    </p>
+                                    <ul class="list-unstyled at-footer__contact">
+                                        <li>
+                                            <i class="oi oi-filled oi-fw me-2" data-icon="location_on"/>
+                                            45, Boulevard Moulay Youssef, Casablanca
+                                        </li>
+                                        <li>
+                                            <i class="oi oi-filled oi-fw me-2" data-icon="phone"/>
+                                            <a href="tel:+212522000000">+212 522 00 00 00</a>
+                                        </li>
+                                        <li>
+                                            <i class="oi oi-filled oi-fw me-2" data-icon="mail"/>
+                                            <a href="mailto:contact@atlastech.ma">contact@atlastech.ma</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-2 col-6">
+                                    <h6>Navigation</h6>
+                                    <ul class="list-unstyled">
+                                        <li><a href="/">Accueil</a></li>
+                                        <li><a href="/a-propos">À propos</a></li>
+                                        <li><a href="/services">Services</a></li>
+                                        <li><a href="/contact">Contact</a></li>
+                                        <li><a href="/demande-intervention">Demande d'intervention</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3 col-6">
+                                    <h6>Nos services</h6>
+                                    <ul class="list-unstyled">
+                                        <li><a href="/services">Maintenance préventive</a></li>
+                                        <li><a href="/services">Dépannage 24/7</a></li>
+                                        <li><a href="/services">Froid industriel</a></li>
+                                        <li><a href="/services">Installation &amp; mise en service</a></li>
+                                        <li><a href="/services">Audit technique</a></li>
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3">
+                                    <h6>Urgence production</h6>
+                                    <p class="at-footer__phone">+212 661 00 00 00</p>
+                                    <p class="at-footer__note">
+                                        Astreinte 24/7 — intervention sous 2 h à Casablanca.
+                                    </p>
+                                    <a href="/demande-intervention" class="btn at-btn at-btn--primary">
+                                        Demander une intervention
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="at-footer__bottom">
+                        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span>© 2026 AtlasTech Maintenance — Tous droits réservés.</span>
+                            <span>Casablanca, Maroc · Site réalisé avec Odoo 20</span>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

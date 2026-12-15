@@ -1,0 +1,1018 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================== -->
+    <!-- ACCUEIL                                                        -->
+    <!-- ============================================================== -->
+    <record id="view_home" model="ir.ui.view">
+        <field name="name">AtlasTech — Accueil</field>
+        <field name="key">atlas_website.home</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="atlas_website.home">
+                <t t-call="website.layout">
+                    <div id="wrap" class="at-wrap">
+                        <section class="at-hero">
+                            <div class="container">
+                                <div class="row align-items-center g-5">
+                                    <div class="col-lg-7">
+                                        <span class="at-kicker">Maintenance industrielle &amp; froid — Casablanca</span>
+                                        <h1 class="at-hero-title">
+                                            Votre production ne s'arrête pas.
+                                            <span>Nous non plus.</span>
+                                        </h1>
+                                        <p class="at-lead">
+                                            AtlasTech Maintenance assure la disponibilité de vos
+                                            équipements industriels et frigorifiques : préventif,
+                                            dépannage, installation et contrats sur mesure, partout au Maroc.
+                                        </p>
+                                        <div class="at-cta">
+                                            <a href="/demande-intervention" class="btn at-btn at-btn--primary btn-lg">
+                                                Demander une intervention
+                                            </a>
+                                            <a href="/services" class="btn at-btn at-btn--ghost btn-lg">
+                                                Découvrir nos services
+                                            </a>
+                                        </div>
+                                        <ul class="at-hero-points">
+                                            <li><span class="at-dot"/>Astreinte 24/7, 365 jours par an</li>
+                                            <li><span class="at-dot"/>Intervention en moins de 2 h à Casablanca</li>
+                                            <li><span class="at-dot"/>Rapport d'intervention et traçabilité complète</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-5">
+                                        <div class="at-hero-card">
+                                            <div class="at-hero-card__head">
+                                                <span class="at-pulse"/>Astreinte active
+                                            </div>
+                                            <div class="at-hero-card__row">
+                                                <strong>2 h</strong>
+                                                <span>Délai moyen d'arrivée sur site</span>
+                                            </div>
+                                            <div class="at-hero-card__row">
+                                                <strong>98 %</strong>
+                                                <span>Taux de respect des engagements SLA</span>
+                                            </div>
+                                            <div class="at-hero-card__row">
+                                                <strong>24/7</strong>
+                                                <span>Hotline technique et dépannage</span>
+                                            </div>
+                                            <a href="tel:+212522000000" class="at-hero-card__phone">
+                                                <span>Urgence technique</span>
+                                                +212 522 00 00 00
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-trust">
+                            <div class="container">
+                                <p class="at-trust__label">Ils nous confient la disponibilité de leurs installations</p>
+                                <div class="at-trust__logos">
+                                    <span>Agro Atlas</span>
+                                    <span>LogiFroid</span>
+                                    <span>MédiCare</span>
+                                    <span>Hôtel Anfa</span>
+                                    <span>BTP Chaouia</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section oe_structure" id="services">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">Nos expertises</span>
+                                    <h2>Une maintenance complète,<br/>du diagnostic à la performance</h2>
+                                    <p>
+                                        Nous intervenons sur l'ensemble de votre parc : production,
+                                        utilités, chambres froides, climatisation et automatismes.
+                                    </p>
+                                </div>
+                                <div class="row g-4">
+                                    <div class="col-md-6 col-lg-3">
+                                        <article class="at-card">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.7-.7-.7-2.7 2.7-2.9z"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Maintenance préventive</h3>
+                                            <p>
+                                                Plans de maintenance planifiés, inspections périodiques
+                                                et remplacement des pièces d'usure avant la panne.
+                                            </p>
+                                            <a href="/services" class="at-link">En savoir plus</a>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <article class="at-card">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5L13 2z"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Dépannage curatif</h3>
+                                            <p>
+                                                Diagnostic rapide, intervention d'urgence et remise en
+                                                service de vos équipements critiques.
+                                            </p>
+                                            <a href="/services" class="at-link">En savoir plus</a>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <article class="at-card">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M12 2v20M4.9 5.6l14.2 12.8M19.1 5.6 4.9 18.4M2 12h20"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Froid industriel</h3>
+                                            <p>
+                                                Entretien des groupes frigorifiques, chambres froides,
+                                                vitrines et systèmes de climatisation.
+                                            </p>
+                                            <a href="/services" class="at-link">En savoir plus</a>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <article class="at-card">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 11h.01M15 11h.01M9 14h.01M15 14h.01"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Installation &amp; mise en service</h3>
+                                            <p>
+                                                Étude, montage, raccordement et mise en service de vos
+                                                nouvelles installations industrielles.
+                                            </p>
+                                            <a href="/services" class="at-link">En savoir plus</a>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section at-section--light">
+                            <div class="container">
+                                <div class="row g-5 align-items-center">
+                                    <div class="col-lg-5">
+                                        <span class="at-kicker at-kicker--dark">Notre méthode</span>
+                                        <h2>Un processus maîtrisé,<br/>des interventions tracées</h2>
+                                        <p class="at-muted">
+                                            Chaque demande est qualifiée, planifiée et suivie dans notre
+                                            ERP Odoo. Vous recevez un rapport détaillé après chaque
+                                            intervention.
+                                        </p>
+                                        <a href="/demande-intervention" class="btn at-btn at-btn--primary">
+                                            Ouvrir une demande
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-7">
+                                        <ol class="at-steps">
+                                            <li>
+                                                <span class="at-steps__num">01</span>
+                                                <div>
+                                                    <h3>Qualification du besoin</h3>
+                                                    <p>Prise en charge de votre demande, analyse de criticité et création de l'intervention.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="at-steps__num">02</span>
+                                                <div>
+                                                    <h3>Planification</h3>
+                                                    <p>Affectation du technicien compétent, confirmation du créneau et préparation des pièces.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="at-steps__num">03</span>
+                                                <div>
+                                                    <h3>Intervention sur site</h3>
+                                                    <p>Diagnostic, réparation et contrôle fonctionnel avec respect des règles de sécurité.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <span class="at-steps__num">04</span>
+                                                <div>
+                                                    <h3>Rapport &amp; suivi</h3>
+                                                    <p>Compte rendu PDF, historique équipement et recommandations préventives.</p>
+                                                </div>
+                                            </li>
+                                        </ol>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-band">
+                            <div class="container">
+                                <div class="row text-center g-4">
+                                    <div class="col-6 col-lg-3">
+                                        <div class="at-stat"><strong>12</strong><span>années d'expérience</span></div>
+                                    </div>
+                                    <div class="col-6 col-lg-3">
+                                        <div class="at-stat"><strong>150+</strong><span>clients industriels</span></div>
+                                    </div>
+                                    <div class="col-6 col-lg-3">
+                                        <div class="at-stat"><strong>2 400</strong><span>interventions réalisées</span></div>
+                                    </div>
+                                    <div class="col-6 col-lg-3">
+                                        <div class="at-stat"><strong>98 %</strong><span>de SLA respectés</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">Secteurs</span>
+                                    <h2>Des environnements exigeants,<br/>une expertise éprouvée</h2>
+                                </div>
+                                <div class="at-sectors">
+                                    <span>Agroalimentaire</span>
+                                    <span>Logistique &amp; entrepôts</span>
+                                    <span>Hôtellerie &amp; restauration</span>
+                                    <span>Santé</span>
+                                    <span>Retail &amp; grande distribution</span>
+                                    <span>BTP &amp; matériaux</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-quote">
+                            <div class="container">
+                                <blockquote>
+                                    « Depuis que nous avons confié la maintenance de nos chambres froides
+                                    à AtlasTech, nos arrêts de production ont diminué de 40 %. »
+                                    <footer>
+                                        <strong>Karim B.</strong>
+                                        <span>Responsable production, Agro Atlas</span>
+                                    </footer>
+                                </blockquote>
+                            </div>
+                        </section>
+
+                        <section class="at-cta-band">
+                            <div class="container">
+                                <div class="at-cta-band__inner">
+                                    <div>
+                                        <h2>Un équipement à l'arrêt ?</h2>
+                                        <p>Notre équipe technique vous rappelle sous 15 minutes.</p>
+                                    </div>
+                                    <div class="at-cta-band__actions">
+                                        <a href="tel:+212522000000" class="btn at-btn at-btn--light btn-lg">+212 522 00 00 00</a>
+                                        <a href="/demande-intervention" class="btn at-btn at-btn--primary btn-lg">Demander une intervention</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- La page d'accueil officielle du site (créée par le module website)
+         est reliée à cette vue par le hook d'installation, afin d'éviter
+         deux pages website.page concurrentes sur l'URL « / ». -->
+
+    <!-- ============================================================== -->
+    <!-- À PROPOS                                                       -->
+    <!-- ============================================================== -->
+    <record id="view_about" model="ir.ui.view">
+        <field name="name">AtlasTech — À propos</field>
+        <field name="key">atlas_website.about</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="atlas_website.about">
+                <t t-call="website.layout">
+                    <div id="wrap" class="at-wrap">
+                        <section class="at-hero at-hero--small">
+                            <div class="container">
+                                <span class="at-kicker">Qui sommes-nous</span>
+                                <h1 class="at-hero-title">L'expertise industrielle<br/><span>au service de votre continuité.</span></h1>
+                                <p class="at-lead">
+                                    Une équipe de techniciens passionnés, au plus près de vos
+                                    installations, pour garantir performance et sécurité.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="row g-5 align-items-center">
+                                    <div class="col-lg-6">
+                                        <span class="at-kicker at-kicker--dark">Notre histoire</span>
+                                        <h2>Née sur le terrain,<br/>grandie avec nos clients</h2>
+                                        <p>
+                                            Fondée à Casablanca en 2013, AtlasTech Maintenance accompagne
+                                            les industriels marocains dans la fiabilisation de leurs
+                                            équipements de production et de froid.
+                                        </p>
+                                        <p>
+                                            De la petite PME agroalimentaire au site logistique de
+                                            grande envergure, nous avons construit notre savoir-faire
+                                            au contact des réalités du terrain : urgence, sécurité,
+                                            disponibilité et maîtrise des coûts.
+                                        </p>
+                                        <p>
+                                            Aujourd'hui, notre équipe de 18 collaborateurs intervient
+                                            sur l'ensemble du Grand Casablanca et dans les principales
+                                            zones industrielles du Royaume.
+                                        </p>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="at-about-visual">
+                                            <div class="at-about-visual__grid">
+                                                <div class="at-about-visual__item">
+                                                    <strong>2013</strong>
+                                                    <span>Création à Casablanca</span>
+                                                </div>
+                                                <div class="at-about-visual__item">
+                                                    <strong>18</strong>
+                                                    <span>Collaborateurs</span>
+                                                </div>
+                                                <div class="at-about-visual__item">
+                                                    <strong>6</strong>
+                                                    <span>Véhicules techniques équipés</span>
+                                                </div>
+                                                <div class="at-about-visual__item">
+                                                    <strong>150+</strong>
+                                                    <span>Clients accompagnés</span>
+                                                </div>
+                                            </div>
+                                            <div class="at-about-visual__badge">ISO 9001 · ISO 45001</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section at-section--light">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">Nos valeurs</span>
+                                    <h2>Ce qui guide chacune de nos interventions</h2>
+                                </div>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <article class="at-card at-card--flat">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Sécurité d'abord</h3>
+                                            <p>Chaque intervention est préparée et exécutée selon un plan de prévention strict, avec des techniciens habilités.</p>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <article class="at-card at-card--flat">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Réactivité</h3>
+                                            <p>Astreinte 24/7, stock de pièces critiques et organisation pensée pour réduire vos temps d'arrêt.</p>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <article class="at-card at-card--flat">
+                                            <div class="at-card__icon">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>
+                                                </svg>
+                                            </div>
+                                            <h3>Transparence</h3>
+                                            <p>Devis clairs, rapports détaillés, historique complet : vous savez toujours ce qui a été fait et pourquoi.</p>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">L'équipe</span>
+                                    <h2>Des techniciens qualifiés,<br/>un encadrement de proximité</h2>
+                                </div>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <article class="at-person">
+                                            <div class="at-person__avatar">OH</div>
+                                            <h3>Oussama EL HILALI</h3>
+                                            <span>Directeur technique</span>
+                                            <p>15 ans d'expérience en maintenance industrielle et froid.</p>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <article class="at-person">
+                                            <div class="at-person__avatar">SB</div>
+                                            <h3>Samira BENNANI</h3>
+                                            <span>Responsable planification</span>
+                                            <p>Pilote les plannings, les contrats et la satisfaction client.</p>
+                                        </article>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <article class="at-person">
+                                            <div class="at-person__avatar">YE</div>
+                                            <h3>Youssef EL AMRANI</h3>
+                                            <span>Chef d'équipe froid</span>
+                                            <p>Expert en groupes frigorifiques et régulation industrielle.</p>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section at-section--light">
+                            <div class="container">
+                                <div class="row g-5">
+                                    <div class="col-lg-6">
+                                        <span class="at-kicker at-kicker--dark">Certifications</span>
+                                        <h2>Des compétences reconnues</h2>
+                                        <ul class="at-check-list">
+                                            <li>ISO 9001 — Système de management de la qualité</li>
+                                            <li>ISO 45001 — Santé et sécurité au travail</li>
+                                            <li>Habilitation frigoriste catégorie 1</li>
+                                            <li>Habilitations électriques B1V / BR</li>
+                                            <li>Travail en hauteur et espaces confinés</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-lg-6">
+                                        <div class="at-legal">
+                                            <h3>Informations légales</h3>
+                                            <dl>
+                                                <div><dt>Raison sociale</dt><dd t-out="website.company_id.name"/></div>
+                                                <div><dt>ICE</dt><dd t-out="website.company_id.atlas_ice or '—'"/></div>
+                                                <div><dt>RC</dt><dd t-out="website.company_id.atlas_rc or '—'"/></div>
+                                                <div><dt>IF</dt><dd t-out="website.company_id.atlas_if or '—'"/></div>
+                                                <div><dt>CNSS</dt><dd t-out="website.company_id.atlas_cnss or '—'"/></div>
+                                                <div><dt>Siège</dt><dd>45, Boulevard Moulay Youssef<br/>Zone industrielle Sidi Bernoussi<br/>20250 Casablanca, Maroc</dd></div>
+                                            </dl>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-cta-band">
+                            <div class="container">
+                                <div class="at-cta-band__inner">
+                                    <div>
+                                        <h2>Travaillons ensemble</h2>
+                                        <p>Découvrez comment nous pouvons fiabiliser votre installation.</p>
+                                    </div>
+                                    <div class="at-cta-band__actions">
+                                        <a href="/contact" class="btn at-btn at-btn--light btn-lg">Nous contacter</a>
+                                        <a href="/services" class="btn at-btn at-btn--primary btn-lg">Nos services</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <record id="page_about" model="website.page">
+        <field name="name">À propos — AtlasTech Maintenance</field>
+        <field name="url">/a-propos</field>
+        <field name="view_id" ref="view_about"/>
+        <field name="is_published">True</field>
+        <field name="website_indexed">True</field>
+        <field name="website_meta_description">Découvrez AtlasTech Maintenance : 12 ans d'expérience, une équipe de techniciens qualifiés et des certifications ISO au service de l'industrie marocaine.</field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- SERVICES                                                       -->
+    <!-- ============================================================== -->
+    <record id="view_services" model="ir.ui.view">
+        <field name="name">AtlasTech — Services</field>
+        <field name="key">atlas_website.services</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="atlas_website.services">
+                <t t-call="website.layout">
+                    <div id="wrap" class="at-wrap">
+                        <section class="at-hero at-hero--small">
+                            <div class="container">
+                                <span class="at-kicker">Nos services</span>
+                                <h1 class="at-hero-title">Tout votre parc,<br/><span>un seul partenaire.</span></h1>
+                                <p class="at-lead">
+                                    Préventif, curatif, froid industriel et installation :
+                                    des prestations adaptées à votre criticité et à votre budget.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="at-service">
+                                    <div class="at-service__body">
+                                        <span class="at-service__num">01</span>
+                                        <h2>Maintenance préventive</h2>
+                                        <p>
+                                            Un plan de maintenance construit avec vos équipes pour
+                                            anticiper l'usure, sécuriser la production et maîtriser
+                                            le budget.
+                                        </p>
+                                        <ul class="at-check-list">
+                                            <li>Audit initial du parc et analyse de criticité</li>
+                                            <li>Visites périodiques planifiées</li>
+                                            <li>Remplacement préventif des pièces d'usure</li>
+                                            <li>Rapport et recommandations à chaque passage</li>
+                                        </ul>
+                                    </div>
+                                    <div class="at-service__aside">
+                                        <span>À partir de</span>
+                                        <strong>1 500 MAD</strong>
+                                        <span>par visite</span>
+                                    </div>
+                                </div>
+
+                                <div class="at-service at-service--reverse">
+                                    <div class="at-service__body">
+                                        <span class="at-service__num">02</span>
+                                        <h2>Dépannage curatif 24/7</h2>
+                                        <p>
+                                            Une panne n'attend pas. Notre astreinte technique prend
+                                            en charge votre appel, qualifie l'urgence et mobilise le
+                                            bon technicien.
+                                        </p>
+                                        <ul class="at-check-list">
+                                            <li>Hotline technique 24/7</li>
+                                            <li>Intervention sous 2 h à Casablanca</li>
+                                            <li>Diagnostic et réparation sur site</li>
+                                            <li>Stock de pièces critiques disponible</li>
+                                        </ul>
+                                    </div>
+                                    <div class="at-service__aside">
+                                        <span>À partir de</span>
+                                        <strong>900 MAD</strong>
+                                        <span>par intervention</span>
+                                    </div>
+                                </div>
+
+                                <div class="at-service">
+                                    <div class="at-service__body">
+                                        <span class="at-service__num">03</span>
+                                        <h2>Froid industriel &amp; climatisation</h2>
+                                        <p>
+                                            Chambres froides, groupes frigorifiques, vitrines,
+                                            centrales de traitement d'air : nous maintenons la
+                                            chaîne du froid et le confort de vos locaux.
+                                        </p>
+                                        <ul class="at-check-list">
+                                            <li>Contrôle des fluides frigorigènes</li>
+                                            <li>Entretien des compresseurs et condenseurs</li>
+                                            <li>Détection et réparation des fuites</li>
+                                            <li>Optimisation énergétique des installations</li>
+                                        </ul>
+                                    </div>
+                                    <div class="at-service__aside">
+                                        <span>Contrat annuel</span>
+                                        <strong>18 000 MAD</strong>
+                                        <span>à partir de</span>
+                                    </div>
+                                </div>
+
+                                <div class="at-service at-service--reverse">
+                                    <div class="at-service__body">
+                                        <span class="at-service__num">04</span>
+                                        <h2>Installation &amp; mise en service</h2>
+                                        <p>
+                                            Nous vous accompagnons de l'étude technique à la mise en
+                                            service, avec un interlocuteur unique et une garantie
+                                            constructeur respectée.
+                                        </p>
+                                        <ul class="at-check-list">
+                                            <li>Étude technique et dimensionnement</li>
+                                            <li>Montage et raccordements</li>
+                                            <li>Tests de performance et réception</li>
+                                            <li>Formation de vos équipes</li>
+                                        </ul>
+                                    </div>
+                                    <div class="at-service__aside">
+                                        <span>Sur devis</span>
+                                        <strong>Gratuit</strong>
+                                        <span>étude préalable</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section at-section--light">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">Contrats de maintenance</span>
+                                    <h2>Choisissez le niveau de couverture adapté</h2>
+                                    <p>Des formules lisibles, sans frais cachés, résiliables annuellement.</p>
+                                </div>
+                                <div class="row g-4">
+                                    <div class="col-lg-4">
+                                        <div class="at-price">
+                                            <h3>Essentiel</h3>
+                                            <div class="at-price__amount"><strong>1 500</strong><span>MAD / mois</span></div>
+                                            <ul class="at-check-list">
+                                                <li>1 visite préventive par trimestre</li>
+                                                <li>Hotline technique en heures ouvrées</li>
+                                                <li>Rapport d'intervention numérique</li>
+                                            </ul>
+                                            <a href="/contact" class="btn at-btn at-btn--outline w-100">Demander un devis</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="at-price at-price--featured">
+                                            <span class="at-price__badge">Le plus choisi</span>
+                                            <h3>Performance</h3>
+                                            <div class="at-price__amount"><strong>3 200</strong><span>MAD / mois</span></div>
+                                            <ul class="at-check-list">
+                                                <li>1 visite préventive par mois</li>
+                                                <li>Astreinte 24/7 et intervention sous 4 h</li>
+                                                <li>Pièces d'usure incluses</li>
+                                                <li>Rapport et plan d'action trimestriel</li>
+                                            </ul>
+                                            <a href="/contact" class="btn at-btn at-btn--primary w-100">Demander un devis</a>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <div class="at-price">
+                                            <h3>Premium</h3>
+                                            <div class="at-price__amount"><strong>6 500</strong><span>MAD / mois</span></div>
+                                            <ul class="at-check-list">
+                                                <li>Visites illimitées sur périmètre défini</li>
+                                                <li>Astreinte 24/7 et intervention sous 2 h</li>
+                                                <li>Pièces et main-d'œuvre incluses</li>
+                                                <li>Ingénieur référent et revue annuelle</li>
+                                            </ul>
+                                            <a href="/contact" class="btn at-btn at-btn--outline w-100">Demander un devis</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="at-section-head">
+                                    <span class="at-kicker at-kicker--dark">Questions fréquentes</span>
+                                    <h2>Tout ce qu'il faut savoir</h2>
+                                </div>
+                                <div class="at-faq">
+                                    <details>
+                                        <summary>Quel est votre délai d'intervention ?</summary>
+                                        <p>Nous garantissons une intervention sous 2 h à Casablanca pour les contrats Premium et sous 4 h pour les contrats Performance. Les demandes hors contrat sont traitées selon disponibilité, avec priorité aux urgences.</p>
+                                    </details>
+                                    <details>
+                                        <summary>Intervenez-vous en dehors de Casablanca ?</summary>
+                                        <p>Oui. Nous couvrons Mohammedia, Rabat, Kénitra, Berrechid, Settat et les principales zones industrielles. Les déplacements sont chiffrés dans le devis.</p>
+                                    </details>
+                                    <details>
+                                        <summary>Fournissez-vous les pièces détachées ?</summary>
+                                        <p>Nous disposons d'un stock de pièces critiques et de partenariats avec les principaux fournisseurs. Les pièces sont facturées au prix d'achat majoré d'une marge transparente, précisée dans le devis.</p>
+                                    </details>
+                                    <details>
+                                        <summary>Comment suivre mes interventions ?</summary>
+                                        <p>Chaque intervention est enregistrée dans notre ERP avec sa référence, son état, les pièces utilisées et le rapport PDF. Vous pouvez demander un accès au portail client.</p>
+                                    </details>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-cta-band">
+                            <div class="container">
+                                <div class="at-cta-band__inner">
+                                    <div>
+                                        <h2>Besoin d'un devis personnalisé ?</h2>
+                                        <p>Décrivez-nous votre installation, nous revenons vers vous sous 24 h.</p>
+                                    </div>
+                                    <div class="at-cta-band__actions">
+                                        <a href="/demande-intervention" class="btn at-btn at-btn--light btn-lg">Demander une intervention</a>
+                                        <a href="/contact" class="btn at-btn at-btn--primary btn-lg">Nous contacter</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <record id="page_services" model="website.page">
+        <field name="name">Services — AtlasTech Maintenance</field>
+        <field name="url">/services</field>
+        <field name="view_id" ref="view_services"/>
+        <field name="is_published">True</field>
+        <field name="website_indexed">True</field>
+        <field name="website_meta_description">Maintenance préventive, dépannage 24/7, froid industriel, installation et contrats de maintenance à Casablanca. Découvrez les services AtlasTech.</field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- CONTACT                                                        -->
+    <!-- ============================================================== -->
+    <record id="view_contact" model="ir.ui.view">
+        <field name="name">AtlasTech — Contact</field>
+        <field name="key">atlas_website.contact</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="atlas_website.contact">
+                <t t-call="website.layout">
+                    <div id="wrap" class="at-wrap">
+                        <section class="at-hero at-hero--small">
+                            <div class="container">
+                                <span class="at-kicker">Contact</span>
+                                <h1 class="at-hero-title">Parlons de votre<br/><span>installation.</span></h1>
+                                <p class="at-lead">
+                                    Une question, un projet, un contrat ? Notre équipe vous répond
+                                    sous 24 h ouvrées.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="row g-5">
+                                    <div class="col-lg-4">
+                                        <div class="at-contact-info">
+                                            <h2>Coordonnées</h2>
+                                            <ul>
+                                                <li>
+                                                    <span class="at-contact-info__icon">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                                                    </span>
+                                                    <div>
+                                                        <strong>Adresse</strong>
+                                                        <span>45, Boulevard Moulay Youssef<br/>Zone industrielle Sidi Bernoussi<br/>20250 Casablanca, Maroc</span>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <span class="at-contact-info__icon">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>
+                                                    </span>
+                                                    <div>
+                                                        <strong>Téléphone</strong>
+                                                        <a href="tel:+212522000000">+212 522 00 00 00</a><br/>
+                                                        <a href="tel:+212661000000">+212 661 00 00 00 (urgence)</a>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <span class="at-contact-info__icon">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                                                    </span>
+                                                    <div>
+                                                        <strong>E-mail</strong>
+                                                        <a href="mailto:contact@atlastech.ma">contact@atlastech.ma</a><br/>
+                                                        <a href="mailto:sav@atlastech.ma">sav@atlastech.ma</a>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <span class="at-contact-info__icon">
+                                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                                                    </span>
+                                                    <div>
+                                                        <strong>Horaires</strong>
+                                                        <span>Lun. – Ven. : 8 h – 18 h<br/>Astreinte technique : 24/7</span>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-8">
+                                        <div class="at-form-card" id="form">
+                                            <h2>Envoyez-nous un message</h2>
+                                            <p class="at-muted">Les champs marqués d'un * sont obligatoires.</p>
+
+                                            <t t-if="success">
+                                                <div class="at-alert at-alert--success">
+                                                    <strong>Message bien reçu.</strong>
+                                                    Notre équipe vous répond sous 24 h ouvrées.
+                                                </div>
+                                            </t>
+                                            <t t-if="errors">
+                                                <div class="at-alert at-alert--danger">
+                                                    <strong>Merci de vérifier les informations suivantes :</strong>
+                                                    <ul>
+                                                        <t t-foreach="errors" t-as="error">
+                                                            <li t-out="error"/>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </t>
+
+                                            <form action="/contact/submit" method="post" class="at-form">
+                                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label for="contact-name">Nom complet *</label>
+                                                        <input id="contact-name" type="text" name="name" required="required" t-att-value="values.get('name', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="contact-company">Société</label>
+                                                        <input id="contact-company" type="text" name="company" t-att-value="values.get('company', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="contact-email">E-mail *</label>
+                                                        <input id="contact-email" type="email" name="email" required="required" t-att-value="values.get('email', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="contact-phone">Téléphone</label>
+                                                        <input id="contact-phone" type="tel" name="phone" t-att-value="values.get('phone', '')"/>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="contact-subject">Sujet</label>
+                                                        <select id="contact-subject" name="subject">
+                                                            <option value="Demande de devis" t-att-selected="values.get('subject') == 'Demande de devis'">Demande de devis</option>
+                                                            <option value="Contrat de maintenance" t-att-selected="values.get('subject') == 'Contrat de maintenance'">Contrat de maintenance</option>
+                                                            <option value="Dépannage urgent" t-att-selected="values.get('subject') == 'Dépannage urgent'">Dépannage urgent</option>
+                                                            <option value="Partenariat" t-att-selected="values.get('subject') == 'Partenariat'">Partenariat</option>
+                                                            <option value="Autre" t-att-selected="values.get('subject') == 'Autre'">Autre</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="contact-message">Message *</label>
+                                                        <textarea id="contact-message" name="message" rows="6" required="required" t-out="values.get('message', '')"/>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <button type="submit" class="btn at-btn at-btn--primary btn-lg">Envoyer le message</button>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="at-map">
+                            <iframe
+                                title="Localisation AtlasTech Maintenance"
+                                src="https://www.openstreetmap.org/export/embed.html?bbox=-7.66%2C33.55%2C-7.55%2C33.62&amp;layer=mapnik&amp;marker=33.589%2C-7.603"
+                                loading="lazy"></iframe>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ============================================================== -->
+    <!-- DEMANDE D'INTERVENTION                                         -->
+    <!-- ============================================================== -->
+    <record id="view_intervention" model="ir.ui.view">
+        <field name="name">AtlasTech — Demande d'intervention</field>
+        <field name="key">atlas_website.intervention</field>
+        <field name="type">qweb</field>
+        <field name="arch" type="xml">
+            <t t-name="atlas_website.intervention">
+                <t t-call="website.layout">
+                    <div id="wrap" class="at-wrap">
+                        <section class="at-hero at-hero--small">
+                            <div class="container">
+                                <span class="at-kicker">Demande d'intervention</span>
+                                <h1 class="at-hero-title">Un technicien,<br/><span>rapidement.</span></h1>
+                                <p class="at-lead">
+                                    Décrivez votre besoin : nous qualifions votre demande et vous
+                                    rappelons sous 15 minutes pendant les heures d'astreinte.
+                                </p>
+                            </div>
+                        </section>
+
+                        <section class="at-section">
+                            <div class="container">
+                                <div class="row g-5">
+                                    <div class="col-lg-8">
+                                        <div class="at-form-card" id="form">
+                                            <h2>Formulaire de demande</h2>
+                                            <p class="at-muted">Les champs marqués d'un * sont obligatoires.</p>
+
+                                            <t t-if="success">
+                                                <div class="at-alert at-alert--success">
+                                                    <strong>Demande enregistrée<t t-if="reference"> sous la référence <span t-out="reference"/></t>.</strong>
+                                                    Notre équipe vous contacte pour confirmer l'intervention.
+                                                </div>
+                                            </t>
+                                            <t t-if="errors">
+                                                <div class="at-alert at-alert--danger">
+                                                    <strong>Merci de compléter les informations suivantes :</strong>
+                                                    <ul>
+                                                        <t t-foreach="errors" t-as="error">
+                                                            <li t-out="error"/>
+                                                        </t>
+                                                    </ul>
+                                                </div>
+                                            </t>
+
+                                            <form action="/demande-intervention/submit" method="post" class="at-form">
+                                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                                <h3 class="at-form__section">Vos coordonnées</h3>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label for="it-name">Nom du contact *</label>
+                                                        <input id="it-name" type="text" name="name" required="required" t-att-value="values.get('name', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-company">Société</label>
+                                                        <input id="it-company" type="text" name="company" t-att-value="values.get('company', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-email">E-mail *</label>
+                                                        <input id="it-email" type="email" name="email" required="required" t-att-value="values.get('email', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-phone">Téléphone *</label>
+                                                        <input id="it-phone" type="tel" name="phone" required="required" t-att-value="values.get('phone', '')"/>
+                                                    </div>
+                                                </div>
+
+                                                <h3 class="at-form__section">Votre équipement</h3>
+                                                <div class="row g-3">
+                                                    <div class="col-md-8">
+                                                        <label for="it-equipment">Équipement concerné *</label>
+                                                        <input id="it-equipment" type="text" name="equipment" required="required" placeholder="Ex. : chambre froide positive, compresseur, groupe de froid" t-att-value="values.get('equipment', '')"/>
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <label for="it-brand">Marque</label>
+                                                        <input id="it-brand" type="text" name="brand" t-att-value="values.get('brand', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-serial">N° de série</label>
+                                                        <input id="it-serial" type="text" name="serial_number" t-att-value="values.get('serial_number', '')"/>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-location">Localisation</label>
+                                                        <input id="it-location" type="text" name="location" placeholder="Atelier, entrepôt, étage…" t-att-value="values.get('location', '')"/>
+                                                    </div>
+                                                </div>
+
+                                                <h3 class="at-form__section">Votre besoin</h3>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <label for="it-type">Type d'intervention</label>
+                                                        <select id="it-type" name="intervention_type">
+                                                            <option value="corrective" t-att-selected="values.get('intervention_type', 'corrective') == 'corrective'">Maintenance corrective (panne)</option>
+                                                            <option value="preventive" t-att-selected="values.get('intervention_type') == 'preventive'">Maintenance préventive</option>
+                                                            <option value="installation" t-att-selected="values.get('intervention_type') == 'installation'">Installation / mise en service</option>
+                                                            <option value="audit" t-att-selected="values.get('intervention_type') == 'audit'">Audit technique</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <label for="it-priority">Niveau d'urgence</label>
+                                                        <select id="it-priority" name="priority">
+                                                            <option value="0" t-att-selected="values.get('priority') == '0'">Basse — planifiable</option>
+                                                            <option value="1" t-att-selected="values.get('priority', '1') == '1'">Normale — sous 48 h</option>
+                                                            <option value="2" t-att-selected="values.get('priority') == '2'">Haute — sous 24 h</option>
+                                                            <option value="3" t-att-selected="values.get('priority') == '3'">Urgente — production à l'arrêt</option>
+                                                        </select>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="it-description">Description de la panne ou du besoin *</label>
+                                                        <textarea id="it-description" name="description" rows="6" required="required" placeholder="Symptômes, bruits, codes d'erreur, contexte d'apparition…" t-out="values.get('description', '')"/>
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <button type="submit" class="btn at-btn at-btn--primary btn-lg">Envoyer ma demande</button>
+                                                        <p class="at-form__legal">
+                                                            En envoyant ce formulaire, vous acceptez que vos données soient
+                                                            utilisées pour traiter votre demande.
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4">
+                                        <aside class="at-sidebar">
+                                            <div class="at-sidebar__urgent">
+                                                <span>Urgence production</span>
+                                                <strong>+212 661 00 00 00</strong>
+                                                <p>Astreinte 24/7 — appelez directement pour une ligne à l'arrêt.</p>
+                                            </div>
+                                            <h3>Comment ça se passe ?</h3>
+                                            <ol class="at-sidebar__steps">
+                                                <li><strong>1.</strong> Vous décrivez votre besoin.</li>
+                                                <li><strong>2.</strong> Nous qualifions et planifions.</li>
+                                                <li><strong>3.</strong> Un technicien intervient.</li>
+                                                <li><strong>4.</strong> Vous recevez le rapport.</li>
+                                            </ol>
+                                            <div class="at-sidebar__note">
+                                                <strong>Engagement AtlasTech</strong>
+                                                <p>Réponse sous 15 min en astreinte, intervention sous 2 h à Casablanca.</p>
+                                            </div>
+                                        </aside>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_atlas_equipment_user,atlas.equipment.user,atlas.equipment,atlas_maintenance.group_atlas_user,cru,
+access_atlas_equipment_technician,atlas.equipment.technician,atlas.equipment,atlas_maintenance.group_atlas_technician,cru,
+access_atlas_equipment_manager,atlas.equipment.manager,atlas.equipment,atlas_maintenance.group_atlas_manager,crud,
+access_atlas_intervention_user,atlas.intervention.user,atlas.intervention,atlas_maintenance.group_atlas_user,cru,
+rule_atlas_intervention_technician,atlas.intervention.technician,atlas.intervention,atlas_maintenance.group_atlas_technician,cru,"['|', ('technician_id', '=', user.id), ('technician_id', '=', False)]"
+access_atlas_intervention_manager,atlas.intervention.manager,atlas.intervention,atlas_maintenance.group_atlas_manager,crud,
+access_atlas_intervention_line_user,atlas.intervention.line.user,atlas.intervention.line,atlas_maintenance.group_atlas_user,crud,
+access_atlas_intervention_line_technician,atlas.intervention.line.technician,atlas.intervention.line,atlas_maintenance.group_atlas_technician,crud,
+access_atlas_intervention_line_manager,atlas.intervention.line.manager,atlas.intervention.line,atlas_maintenance.group_atlas_manager,crud,
