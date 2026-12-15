@@ -249,7 +249,7 @@ Variables disponibles : `ODOO_ROOT`, `ODOO_CONF`, `ODOO_DB`.
 
 ## Tests
 
-Chaque module embarque sa suite de tests Odoo (`tests/`) :
+Les modules métier embarquent une suite de tests Odoo (`tests/`) :
 
 - `atlas_maintenance` — cycle de vie des interventions, contrôle des dates,
   coûts, disponibilité des pièces, règles métier et droits d'accès ;
