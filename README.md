@@ -159,7 +159,7 @@ Composant **OWL + Chart.js** intégré au back-office :
 ### Option A — Docker (recommandée)
 
 ```bash
-git clone https://github.com/<votre-compte>/atlastech-odoo-erp.git
+git clone https://github.com/Oussamaelhilali2025/atlastech-odoo-erp.git
 cd atlastech-odoo-erp
 
 # 1. Démarrer PostgreSQL
